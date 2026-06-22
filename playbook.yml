@@ -1,0 +1,14 @@
+---
+- name: Deploy Maven Artifact
+  hosts: webserver
+  become: yes
+
+  tasks:
+    - name: Copy jar file
+      copy:
+        src: ../target/helloworld-1.0-SNAPSHOT.jar
+        dest: /opt/myapp/helloworld.jar
+        mode: '0755'
+
+    - name: Run app
+      shell: "nohup java -jar /opt/myapp/helloworld.jar &"
